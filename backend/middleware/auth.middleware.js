@@ -2,9 +2,9 @@ const jwt = require("jsonwebtoken");
 
 module.exports = function (req, res, next) {
 
-  /* GOOGLE LOGIN */
-  if (req.isAuthenticated && req.isAuthenticated()) {
-    req.user = { id: req.user._id };
+  /* SESSION / OAUTH LOGIN */
+  if (req.isAuthenticated && req.isAuthenticated() && req.user) {
+    req.user = { id: req.user.id || req.user._id };
     return next();
   }
 
@@ -24,9 +24,7 @@ module.exports = function (req, res, next) {
   }
 
   try {
-    // 💡 FIX: Use the exact same secret used during login signing.
-    // Fallback to "mysecretkey" if process.env.JWT_SECRET is missing.
-    const secret = process.env.JWT_SECRET || "mysecretkey";
+    const secret = process.env.JWT_SECRET || "default_jwt_secret";
     
     const decoded = jwt.verify(token, secret);
     req.user = decoded.user;

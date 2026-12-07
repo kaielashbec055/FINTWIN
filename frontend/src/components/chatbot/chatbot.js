@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./chatbot.css";
 import { BANKS_DATA } from "../../data/banksData";
+import { fetchApi } from "../../utils/apiConfig";
 
 const Chatbot = ({ userName, profile }) => {
   const [messages, setMessages] = useState([]);
@@ -79,16 +80,25 @@ const Chatbot = ({ userName, profile }) => {
       const selectedBank = localStorage.getItem("fintwin_selected_bank") || "";
       const bankCategory = localStorage.getItem("fintwin_selected_bank_category") || "";
 
+      const conversationHistory = messages
+        .filter((m) => m && m.text)
+        .slice(-10)
+        .map((m) => ({
+          role: m.isUser ? "user" : "assistant",
+          content: m.text
+        }));
+
       const payload = { 
         message: userInput,
         userProfile: profile,
         selectedBank,
-        bankCategory
+        bankCategory,
+        conversationHistory
       };
 
       let data;
       try {
-        const response = await fetch("http://localhost:5000/api/chat", {
+        const response = await fetchApi("/api/chat", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -97,30 +107,20 @@ const Chatbot = ({ userName, profile }) => {
           },
           body: JSON.stringify(payload),
         });
-        if (response.ok) {
-          data = await response.json();
+        data = await response.json();
+        if (!response.ok) {
+          const errText = `⚠️ Groq API Error (${data?.errorCode || response.status}): ${data?.error || "Request failed."}`;
+          addBotMessage(data?.fallbackReply ? `${errText}\n\nExplicit FinTwin Knowledge Engine Fallback:\n${data.fallbackReply}` : errText);
+          return;
         }
       } catch (err) {
-        // Fallback to hosted API
-      }
-
-      if (!data?.reply) {
-        const fallbackRes = await fetch("https://wealth-ai-backend.onrender.com/api/chat", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-auth-token": token || "",
-            "Authorization": token ? `Bearer ${token}` : ""
-          },
-          body: JSON.stringify(payload),
-        });
-        data = await fallbackRes.json();
+        addBotMessage("⚠️ Unable to reach the FinTwin backend AI service. Showing local guidance:");
       }
       
       if (data && data.reply) {
         addBotMessage(data.reply);
       } else {
-        // Intelligent fallback if network/router is offline
+        // Explicit local guidance when network/server is offline
         generateLocalFinancialResponse(userInput);
       }
     } catch (error) {

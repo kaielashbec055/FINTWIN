@@ -199,7 +199,7 @@ const MYSCHEME_DATA = [
     title: 'PM SVANidhi (Street Vendor’s AtmaNirbhar Nidhi)',
     ministry: 'Ministry of Housing and Urban Affairs',
     category: 'business',
-    categoryName: 'Micro-Business & Street Vendors',
+    categoryName: 'Micro-Business',
     shortDesc: 'Special micro-credit facility providing working capital loans to empower street vendors and hawkers.',
     benefits: [
       'Initial working capital collateral-free loan of ₹10,000 (1st tranche)',
@@ -290,10 +290,10 @@ const SchemesPage = () => {
       {/* Header */}
       <div className="schemes-header">
         <div className="schemes-badge">
-          🇮🇳 Government of India • myScheme Citizen Service
+          🇮🇳 Government of India • Citizen Service
         </div>
         <h1>{t('schemes_title', 'Government of India Schemes Portal')}</h1>
-        <p>{t('schemes_subtitle', 'Authentic sovereign schemes from myScheme (myscheme.gov.in) categorized for common citizens')}</p>
+        <p>{t('schemes_subtitle', 'Authentic sovereign schemes categorized for common citizens')}</p>
       </div>
 
       {/* Official Banner */}
@@ -301,7 +301,7 @@ const SchemesPage = () => {
         <div className="myscheme-banner-left">
           <span className="myscheme-logo-emblem">🏛️</span>
           <div className="myscheme-banner-text">
-            <h3>Powered by Government of India myScheme Platform</h3>
+            <h3>Powered by Government of India</h3>
             <p>One-stop search and discovery platform for Central and State Government schemes across India.</p>
           </div>
         </div>
@@ -311,7 +311,7 @@ const SchemesPage = () => {
           rel="noopener noreferrer"
           className="myscheme-portal-link"
         >
-          Open myScheme.gov.in ↗
+          Open here ↗
         </a>
       </div>
 
@@ -374,17 +374,8 @@ const SchemesPage = () => {
                 className="scheme-btn-details"
                 onClick={() => setActiveModalScheme(scheme)}
               >
-                {t('view_details', 'View Full Details')}
+                {t('view_details', 'View Details')}
               </button>
-
-              <a
-                href={scheme.officialUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="scheme-btn-external"
-              >
-                myScheme ↗
-              </a>
             </div>
           </div>
         ))}
@@ -489,7 +480,7 @@ const SchemesPage = () => {
                   gap: '6px'
                 }}
               >
-                Apply via myScheme.gov.in ↗
+                View More ↗
               </a>
             </div>
           </div>

@@ -25,6 +25,11 @@ const userSchema = new mongoose.Schema({
     default: ""
   },
 
+  facebookId: {
+    type: String,
+    default: ""
+  },
+
   /* PROFILE DETAILS */
 
   age: {

@@ -8,7 +8,7 @@ function AddTransactionModal({ isOpen, onClose, onSave }) {
     title: "",
     amount: "",
     category: "",
-    date: "2026-05-19",
+    date: new Date().toISOString().split("T")[0],
     paymentMethod: "",
     isRecurring: false,
   });
@@ -208,10 +208,15 @@ function AddTransactionModal({ isOpen, onClose, onSave }) {
             <label>Category</label>
             <select name="category" value={formData.category} onChange={handleChange}>
               <option value="">Select Category</option>
-              <option value="Salary">Salary</option>
-              <option value="Food">Food & Dining</option>
-              <option value="Rent">Rent / Housing</option>
-              <option value="Utilities">Utilities</option>
+              <option value="Salary">Salary / Income</option>
+              <option value="Food">Food</option>
+              <option value="Transportation">Transportation</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Bills and Utilities">Bills and Utilities</option>
+              <option value="Healthcare">Healthcare</option>
+              <option value="Education">Education</option>
+              <option value="Others">Others</option>
             </select>
           </div>
 

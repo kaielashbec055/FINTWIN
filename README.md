@@ -1,6 +1,6 @@
 <div align="center">
 
-# 💎 FinTwin (Wealth AI)
+# FinTwin 
 ### *Next-Generation AI-Powered Multi-Bank Personal Finance, Loans & Wealth Management Ecosystem*
 
 [![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=black)](https://reactjs.org/)
@@ -103,18 +103,18 @@ Managing personal finances across multiple Indian financial institutions is noto
 ```mermaid
 flowchart TD
     subgraph Client ["Frontend (React 18 + SPA)"]
-        UI[Glassmorphic Dashboard]
-        Router[React Router v6]
-        Lang[Language Context / i18n]
-        AdvisorUI[AI Financial Advisor UI]
-        LoansUI[Loans & EMI Radar]
-        InvestUI[Investments & Wealth Hub]
-        SchemesUI[Govt Schemes Navigator]
-        Maps[Leaflet ATM / Branch Radar]
+        UI["Glassmorphic Dashboard"]
+        Router["React Router v6"]
+        Lang["Language Context / i18n"]
+        AdvisorUI["AI Financial Advisor UI"]
+        LoansUI["Loans & EMI Radar"]
+        InvestUI["Investments & Wealth Hub"]
+        SchemesUI["Govt Schemes Navigator"]
+        Maps["Leaflet ATM / Branch Radar"]
     end
 
     subgraph API_Gateway ["API Routing & Fallback Layer"]
-        AxiosClient[Axios Client (Local:5000 -> Cloud Fallback)]
+        AxiosClient["Axios Client (Local:5000 / Cloud Fallback)"]
     end
 
     subgraph Backend ["Backend (Node.js & Express 5)"]
@@ -126,16 +126,16 @@ flowchart TD
     end
 
     subgraph External ["Cloud & External Services"]
-        Firestore[(Firebase Firestore NoSQL)]
-        HF[Hugging Face Router / Gemma 4]
-        OSM[OpenStreetMap Tile Server]
+        Firestore[("Firebase Firestore NoSQL")]
+        HF["Hugging Face Router / Gemma 4"]
+        OSM["OpenStreetMap Tile Server"]
     end
 
     UI --> Router
     Router --> AdvisorUI & LoansUI & InvestUI & SchemesUI & Maps
     AdvisorUI & LoansUI & InvestUI --> AxiosClient
     AxiosClient --> Backend
-    
+
     AuthRoute --> Firestore
     ProfileRoute --> Firestore
     ChatRoute -->|Primary LLM| HF
@@ -148,7 +148,7 @@ flowchart TD
 ## 📂 Project Directory Structure
 
 ```plaintext
-Wealth_AI/
+FINTWIN/
 ├── backend/
 │   ├── config/
 │   │   └── firebase.js          # Firebase Admin SDK & Firestore initialization

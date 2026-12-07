@@ -7,6 +7,12 @@ import {
   Home, 
   BarChart3, 
   ShieldCheck, 
+  CandlestickChart,
+  Shield,
+  PiggyBank,
+  Landmark,
+  Target,
+  Layers,
   ArrowRight,
   CheckCircle2
 } from "lucide-react";
@@ -136,6 +142,54 @@ function LandingPage() {
             </div>
             <h3>Secure & Private</h3>
             <p>Your records are shielded by AES-256 bank-level encryption, multi-factor gates, and strict zero-knowledge protocols.</p>
+          </div>
+
+          <div className="feature-card">
+            <div className="icon-wrapper emerald">
+              <CandlestickChart size={24} />
+            </div>
+            <h3>Stocks &amp; Equity</h3>
+            <p>Monitor live NSE and global stock prices, analyze historical price charts, and track sector performance in real time.</p>
+          </div>
+
+          <div className="feature-card">
+            <div className="icon-wrapper sky">
+              <Shield size={24} />
+            </div>
+            <h3>Insurance</h3>
+            <p>Organize life, health, vehicle, and home policies, compare coverage plans, and track upcoming premium renewals.</p>
+          </div>
+
+          <div className="feature-card">
+            <div className="icon-wrapper amber">
+              <PiggyBank size={24} />
+            </div>
+            <h3>Smart Budget Planning</h3>
+            <p>Set monthly category budgets, monitor spending against limits with visual charts, and receive instant overspend alerts.</p>
+          </div>
+
+          <div className="feature-card">
+            <div className="icon-wrapper indigo">
+              <Landmark size={24} />
+            </div>
+            <h3>Schemes</h3>
+            <p>Explore central and state welfare programs like PMJDY, APY, SSY, and PMAY with clear eligibility rules and application guides.</p>
+          </div>
+
+          <div className="feature-card">
+            <div className="icon-wrapper rose">
+              <Target size={24} />
+            </div>
+            <h3>Track Goals</h3>
+            <p>Plan milestones for emergency funds, home down payments, or education with live progress tracking and monthly savings targets.</p>
+          </div>
+
+          <div className="feature-card">
+            <div className="icon-wrapper teal">
+              <Layers size={24} />
+            </div>
+            <h3>Assets</h3>
+            <p>Catalog gold, mutual funds, fixed deposits, and real estate while calculating net worth and RBI-aligned LTV borrowing power.</p>
           </div>
         </div>
       </section>

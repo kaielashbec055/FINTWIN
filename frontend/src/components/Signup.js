@@ -1,7 +1,11 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
+import { fetchApi } from "../utils/apiConfig";
 import "./auth.css";
 
 function Signup() {
+  const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
     name: "",
@@ -28,29 +32,15 @@ function Signup() {
     }
 
     try {
-      let res;
-      try {
-        const localRes = await fetch("http://localhost:5000/api/auth/register", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: formData.name,
-            email: formData.email,
-            password: formData.password
-          })
-        });
-        res = localRes;
-      } catch (localErr) {
-        res = await fetch("https://wealth-ai-backend.onrender.com/api/auth/register", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: formData.name,
-            email: formData.email,
-            password: formData.password
-          })
-        });
-      }
+      const res = await fetchApi("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          password: formData.password
+        })
+      });
 
       const data = await res.json();
 
@@ -68,6 +58,16 @@ function Signup() {
   return (
     <div className="auth-container">
       <div className="auth-card">
+        <div className="auth-top-nav">
+          <button
+            type="button"
+            onClick={() => navigate("/")}
+            className="btn-back-options"
+            title="Return to landing page"
+          >
+            <ArrowLeft size={15} style={{ marginRight: 6 }} /> Back
+          </button>
+        </div>
 
         <h2>Register</h2>
 
